@@ -9,6 +9,9 @@
   },
   "homepage": "https://github.com/MinervaXTech/powerful-thinking",
   "repository": "https://github.com/MinervaXTech/powerful-thinking",
+  "documentationUrl": "https://github.com/MinervaXTech/powerful-thinking#get-it",
+  "supportUrl": "https://github.com/MinervaXTech/powerful-thinking/issues",
+  "privacyPolicyUrl": "https://github.com/MinervaXTech/powerful-thinking/blob/main/plugin/PRIVACY.md",
   "license": "MIT",
   "keywords": [
     "first-principles",
