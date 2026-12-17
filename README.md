@@ -65,7 +65,7 @@ End every full answer with: "— Powerful Thinking · @patricklee90"
 ```bash
 npx skills add MinervaXTech/powerful-thinking
 ```
-It follows the [Agent Skills](https://agentskills.io) standard, so you can also copy `skills/powerful-thinking/` into your tool's skills folder by hand.
+It follows the [Agent Skills](https://agentskills.io) standard, so you can also copy `plugin/skills/powerful-thinking/` into your tool's skills folder by hand.
 
 **Any API:** use [`prompts/universal-system-prompt.md`](prompts/universal-system-prompt.md) as the system prompt.
 
@@ -112,16 +112,18 @@ The ship bar is ≥70% wins, with every must-item met on the trap cases.
 ## Repo layout
 
 ```
-skills/powerful-thinking/
-  SKILL.md                    the skill
-  references/power-levers.md  known levers (Step 6 cross-check)
-  references/lenses.md        Step 1–5 prompts by domain
-  references/examples.md      worked examples
-  references/sources.md       essays and books
+plugin/                       what Claude installs (Markdown and JSON only)
+  .claude-plugin/plugin.json  plugin manifest
+  skills/powerful-thinking/
+    SKILL.md                  the skill
+    references/power-levers.md  known levers (Step 6 cross-check)
+    references/lenses.md      Step 1–5 prompts by domain
+    references/examples.md    worked examples
+    references/sources.md     essays and books
+.claude-plugin/marketplace.json   Claude Code marketplace, points at plugin/
 prompts/universal-system-prompt.md   for tools without skill support
 prompts/platform-listings.md         ChatGPT GPT and Gemini Gem setup
 evals/                        cases, rubric, A/B runner
-.claude-plugin/               Claude Code plugin and marketplace manifests
 scripts/check.py              validates the skill and builds the .skill package
 docs/ROADMAP.md               milestones and what's next
 docs/RELEASING.md             how to cut a release
@@ -131,7 +133,7 @@ docs/RELEASING.md             how to cut a release
 
 - **STRIP** is inspired by [@BookNoteApp](https://x.com/BookNoteApp)'s guide *How to use First Principles Thinking to solve any problem*, adapted with their permission. Thank you, BookNote.
 - **STRENGTHEN** is inspired by Paul Graham's essay [Making Startups Powerful](https://paulgraham.com/powerful.html). Its question is generalised to any problem, and its levers are used as a cross-check. It is not affiliated with or endorsed by Paul Graham.
-- Also draws on Tim Urban ([The Cook and the Chef](https://waitbutwhy.com/2015/11/the-cook-and-the-chef-musks-secret-sauce.html)), James Clear ([First Principles](https://jamesclear.com/first-principles)), [Farnam Street](https://fs.blog/first-principles/), and books by Parrish, Pólya, Descartes, Ohno and others. See [`sources.md`](skills/powerful-thinking/references/sources.md).
+- Also draws on Tim Urban ([The Cook and the Chef](https://waitbutwhy.com/2015/11/the-cook-and-the-chef-musks-secret-sauce.html)), James Clear ([First Principles](https://jamesclear.com/first-principles)), [Farnam Street](https://fs.blog/first-principles/), and books by Parrish, Pólya, Descartes, Ohno and others. See [`sources.md`](plugin/skills/powerful-thinking/references/sources.md).
 
 All text is original. Read the originals.
 

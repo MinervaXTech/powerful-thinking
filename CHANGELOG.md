@@ -1,6 +1,7 @@
 # Changelog
 
 ## Unreleased
+- Plugin moved into its own `plugin/` folder (Markdown and JSON only) so it passes the Claude directory's file checks; the skill now lives at `plugin/skills/powerful-thinking/`.
 - README install section split into "For everyone" and "For developers", with a copyable prompt for any AI chat.
 - Infographic shrunk to a 127 KiB WebP, under the Claude directory's 256 KiB limit.
 - check.py also checks the README prompt matches the prompt file and that no file is over 256 KiB.

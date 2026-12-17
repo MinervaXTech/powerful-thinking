@@ -10,7 +10,7 @@
   "plugins": [
     {
       "name": "powerful-thinking",
-      "source": "./",
+      "source": "./plugin",
       "description": "Truth first. Then power. First principles applied to the problem, then to power.",
       "version": "1.3.0"
     }
