@@ -5,7 +5,7 @@ license: MIT
 metadata:
   version: "1.3.0"
   author: "Patrick Lee (@patricklee90)"
-  homepage: "https://github.com/patricklee90/powerful-thinking"
+  homepage: "https://github.com/MinervaXTech/powerful-thinking"
 ---
 
 # Powerful Thinking
