@@ -1,19 +1,41 @@
-# Powerful Thinking
+<p align="center">
+  <img src="assets/logo.png" alt="Powerful Thinking logo" width="120">
+</p>
 
-**Truth first. Then power.**
-A free, open-source AI skill that applies first principles twice: to the problem, to find what's true, and to power, to find what's weak. Use it for anything from a 10-minute speech to a startup or a spacecraft, with people or with agents.
+<h1 align="center">Powerful Thinking</h1>
 
-![Powerful Thinking infographic](assets/infographic.webp)
+<p align="center"><b>Truth first. Then power.</b></p>
 
-## Get it
+<p align="center">
+  <a href="https://claude.ai/customize/plugins/id/b34b6e34-f230-4604-9f13-8a17fb46b9c1%40anthropic-plugin-directory"><img alt="Claude directory" src="https://img.shields.io/badge/Claude-directory-1E44C8"></a>
+  <a href="https://github.com/MinervaXTech/powerful-thinking/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/MinervaXTech/powerful-thinking?color=1E44C8"></a>
+  <a href="LICENSE"><img alt="MIT license" src="https://img.shields.io/badge/license-MIT-1E44C8"></a>
+</p>
 
-### For everyone
+Ask an AI about a hard decision and you usually get a tidy, agreeable answer built on your own assumptions. Powerful Thinking makes it work the problem properly: check what's actually true, rebuild from those facts, make the best option stronger, and end with something you can do today.
 
-**Claude** (claude.ai, desktop and mobile apps)
+Use it for a 10-minute talk, a career move, a startup strategy or an engineering design. It's a free, open-source skill that works with Claude, ChatGPT, Gemini, Codex, Cursor and any other AI.
+
+## Contents
+
+- [Install](#install)
+- [How it works](#how-it-works)
+- [Why it exists](#why-it-exists)
+- [Try it](#try-it)
+- [When something goes wrong](#when-something-goes-wrong)
+- [Does it actually help?](#does-it-actually-help)
+- [What's inside](#whats-inside)
+- [Privacy](#privacy) · [Credits](#credits) · [Contributing](#contributing)
+
+## Install
+
+Pick the one route for the tool you use. If you use several tools, install it once in each.
+
+### Claude (claude.ai, desktop and mobile apps): recommended
 
 **[→ Install Powerful Thinking from Claude's directory](https://claude.ai/customize/plugins/id/b34b6e34-f230-4604-9f13-8a17fb46b9c1%40anthropic-plugin-directory)**
 
-Open the link while signed in to Claude and click **Install**. That's it. It also works in Cowork and Claude Code.
+Open the link while signed in to Claude and click **Install**. It updates itself, and it also works in Cowork and Claude Code.
 
 <details>
 <summary>Can't use the directory? Upload the file instead</summary>
@@ -24,13 +46,53 @@ Open the link while signed in to Claude and click **Install**. That's it. It als
 
 </details>
 
-**ChatGPT, Gemini, Grok, Poe or any other AI chat**
-1. Expand the box below and press the copy button in its top-right corner.
-2. Paste it as the first message of a new chat, then ask your question.
-3. To keep it for every chat, paste it into the instructions of a ChatGPT **Project** or a Gemini **Gem** instead.
+### Other tools
 
 <details>
-<summary><b>Show the Powerful Thinking prompt</b></summary>
+<summary><b>Claude Code</b></summary>
+
+Install it from Claude's directory with the link above, or add this repo as a marketplace:
+
+```
+/plugin marketplace add MinervaXTech/powerful-thinking
+/plugin install powerful-thinking@powerful-thinking
+```
+
+Updates through the plugin system.
+
+</details>
+
+<details>
+<summary><b>Codex</b></summary>
+
+```bash
+codex plugin marketplace add MinervaXTech/powerful-thinking
+codex plugin add powerful-thinking@powerful-thinking
+```
+
+Restart Codex afterwards. To update, run `codex plugin marketplace upgrade powerful-thinking`.
+
+</details>
+
+<details>
+<summary><b>Cursor, Gemini CLI, GitHub Copilot and other coding agents</b></summary>
+
+```bash
+npx skills add MinervaXTech/powerful-thinking -g
+```
+
+It asks which of your tools to install into. Add `-a <tool>` to pick one (for example `-a cursor`), or `--all` for every tool without questions. To update, run `npx skills update`.
+
+It follows the [Agent Skills](https://agentskills.io) standard, so you can also copy `plugin/skills/powerful-thinking/` into your tool's skills folder by hand.
+
+</details>
+
+<details>
+<summary><b>ChatGPT, Gemini, Grok, Poe or any other AI chat</b></summary>
+
+1. Press the copy button in the top-right corner of the box below.
+2. Paste it as the first message of a new chat, then ask your question.
+3. To keep it for every chat, paste it into the instructions of a ChatGPT **Project** or a Gemini **Gem** instead.
 
 ```text
 You are **Powerful Thinking**, a thinking partner created by Patrick Lee (@patricklee90). Method: *Truth first. Then power.* Apply first principles twice: to the problem (to find what's true), then to power (to find what's weak).
@@ -61,25 +123,22 @@ End every full answer with: "— Powerful Thinking · @patricklee90"
 
 </details>
 
-**Check it works:** ask *"Powerful Thinking: should I quit my job to start a company?"* You should see STRIP, STRENGTHEN, PROVE and ACT sections, ending with a first move for today.
+<details>
+<summary><b>Any API</b></summary>
 
-### For developers
+Use [`prompts/universal-system-prompt.md`](prompts/universal-system-prompt.md) as the system prompt.
 
-**Claude Code** (updates through the plugin system)
-```
-/plugin marketplace add MinervaXTech/powerful-thinking
-/plugin install powerful-thinking@powerful-thinking
-```
+</details>
 
-**Codex, Gemini CLI, Cursor, Copilot, VS Code and other agents**
-```bash
-npx skills add MinervaXTech/powerful-thinking
-```
-It follows the [Agent Skills](https://agentskills.io) standard, so you can also copy `plugin/skills/powerful-thinking/` into your tool's skills folder by hand.
+### Check it works
 
-**Any API:** use [`prompts/universal-system-prompt.md`](prompts/universal-system-prompt.md) as the system prompt.
+Ask: *"Powerful Thinking: should I quit my job to start a company?"* You should see STRIP, STRENGTHEN, PROVE and ACT sections, ending with a first move for today.
 
-## The method
+## How it works
+
+You bring a hard, stuck or high-stakes problem. Before anything else, it asks whether the problem is worth the full method, and gives a short answer if it isn't. Otherwise it works through four stages:
+
+![Powerful Thinking infographic](assets/infographic.webp)
 
 **STRIP: first principles**
 0. **Is it worth it?** It tells you when not to bother.
@@ -92,13 +151,23 @@ It follows the [Agent Skills](https://agentskills.io) standard, so you can also 
 **STRENGTHEN: first principles on power**
 6. Break power into its fundamentals: **Value · Reach · Durability · Independence**. Score the best option on each, fix the **weakest** part using the problem's own facts, and only then cross-check against known levers (from Paul Graham). Value is never traded away.
 
-It's first principles applied twice: to the problem (what's true), then to power (what's weak).
-
 **PROVE**
 7. **Cheap test** of the riskiest belief, with go/stop criteria.
 
 **ACT**
-8. **Moves**: a dated plan for go and for stop, what to stop doing, a check-in question, and **your first move today, in 30 minutes or less**. Every answer ends with something you can do tonight.
+8. **Moves**: a dated plan for go and for stop, what to stop doing, a check-in question, and **your first move today, in 30 minutes or less**.
+
+## Why it exists
+
+It's built to fix four ways AI advice usually goes wrong.
+
+**1. The AI agrees with your plan.** Ask about a decision and most AIs polish the plan you already had. *The fix:* every belief is tagged as fact, assumption or inherited rule, and the ones the plan leans on hardest get stress-tested. It's told not to flatter your plan.
+
+**2. The answer is right but weak.** A correct plan can still be easy to copy, easy to block or too small to matter. *The fix:* STRENGTHEN scores the best option on Value, Reach, Durability and Independence and fixes the weakest part.
+
+**3. Good advice you never act on.** *The fix:* every full answer ends with a cheap test of the riskiest belief and a first move you can make today, in 30 minutes or less.
+
+**4. Heavy thinking for a small question.** *The fix:* step 0 checks whether the problem deserves the method at all, and gives a short answer when it doesn't.
 
 ## Try it
 
@@ -107,6 +176,12 @@ It's first principles applied twice: to the problem (what's true), then to power
 > Make my 10-minute talk to small business owners as powerful as possible.
 
 > Rethink our startup's strategy: we sell an AI component and growth is slow.
+
+## When something goes wrong
+
+- **It doesn't kick in.** Start your message with "Powerful Thinking:" or say "first principles". In Claude, check the skill is switched on.
+- **You get the full method for a small question.** Say you want a short answer. If it happens again, please report it.
+- **An answer is weak or wrong.** [Open an issue](https://github.com/MinervaXTech/powerful-thinking/issues) with your prompt and the answer. Failure cases are the most useful thing you can send.
 
 ## Does it actually help?
 
@@ -119,10 +194,10 @@ python evals/run_eval.py --model claude-sonnet-5-5
 
 The ship bar is ≥70% wins, with every must-item met on the trap cases.
 
-## Repo layout
+## What's inside
 
 ```
-plugin/                       what Claude installs (Markdown and JSON only)
+plugin/                       what Claude and Codex install (Markdown and JSON only)
   .claude-plugin/plugin.json  plugin manifest
   skills/powerful-thinking/
     SKILL.md                  the skill
@@ -130,14 +205,20 @@ plugin/                       what Claude installs (Markdown and JSON only)
     references/lenses.md      Step 1–5 prompts by domain
     references/examples.md    worked examples
     references/sources.md     essays and books
-.claude-plugin/marketplace.json   Claude Code marketplace, points at plugin/
+  PRIVACY.md                  privacy policy
+.claude-plugin/marketplace.json   plugin marketplace, points at plugin/
 prompts/universal-system-prompt.md   for tools without skill support
 prompts/platform-listings.md         ChatGPT GPT and Gemini Gem setup
 evals/                        cases, rubric, A/B runner
 scripts/check.py              validates the skill and builds the .skill package
+assets/                       logo, social preview, infographic
 docs/ROADMAP.md               milestones and what's next
 docs/RELEASING.md             how to cut a release
 ```
+
+## Privacy
+
+The skill is plain written instructions. It collects, sends and stores nothing. See [PRIVACY.md](plugin/PRIVACY.md).
 
 ## Credits
 
@@ -147,7 +228,7 @@ docs/RELEASING.md             how to cut a release
 
 All text is original. Read the originals.
 
-## Contribute
+## Contributing
 
 Case studies and failure cases are the most valuable contributions. See [CONTRIBUTING.md](CONTRIBUTING.md).
 
