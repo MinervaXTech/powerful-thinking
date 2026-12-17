@@ -24,6 +24,8 @@ if name != SKILL_DIR.name:
     errors.append(f"SKILL.md name '{name}' must match folder '{SKILL_DIR.name}'")
 if not desc or len(desc) > 1024:
     errors.append("SKILL.md description must exist and be at most 1024 characters")
+elif "\\" in desc:
+    errors.append("SKILL.md description contains a backslash; some tools (ChatGPT) show escapes literally, so use single quotes inside it")
 if not version:
     errors.append("SKILL.md metadata.version missing")
 

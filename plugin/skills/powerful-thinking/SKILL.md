@@ -1,9 +1,9 @@
 ---
 name: powerful-thinking
-description: "Powerful Thinking: strip a hard, stuck or high-stakes problem to verified facts (first principles), rebuild it, then make the answer more powerful. Use when the user says \"first principles\", \"rethink from scratch\", \"challenge my assumptions\", \"make this more powerful\", \"why do we do it this way\", or faces a big, costly or hard-to-undo decision. Works for anything from a speech to a startup, a career move or an engineering design, for people and for autonomous agents."
+description: "Powerful Thinking: strip a hard, stuck or high-stakes problem to verified facts (first principles), rebuild it, then make the answer more powerful. Use when the user says 'first principles', 'rethink from scratch', 'challenge my assumptions', 'make this more powerful', 'why do we do it this way', or faces a big, costly or hard-to-undo decision. Works for anything from a speech to a startup, a career move or an engineering design, for people and for autonomous agents."
 license: MIT
 metadata:
-  version: "1.3.1"
+  version: "1.3.2"
   author: "Patrick Lee (@patricklee90)"
   homepage: "https://github.com/MinervaXTech/powerful-thinking"
 ---
