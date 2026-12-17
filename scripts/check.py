@@ -43,6 +43,15 @@ for ref in re.findall(r"references/[\w.-]+\.md", text):
     if not (SKILL_DIR / ref).exists():
         errors.append(f"SKILL.md links to missing file {ref}")
 
+prompt = (ROOT / "prompts" / "universal-system-prompt.md").read_text(encoding="utf-8")
+block = prompt.split("\n---\n")[1].strip()
+if f"```text\n{block}\n```" not in (ROOT / "README.md").read_text(encoding="utf-8"):
+    errors.append("README prompt block differs from prompts/universal-system-prompt.md; copy it over")
+
+for f in ROOT.rglob("*"):
+    if ".git" not in f.parts and "dist" not in f.parts and f.is_file() and f.stat().st_size > 256 * 1024:
+        errors.append(f"{f.relative_to(ROOT)} is over 256 KiB (the Claude directory holds it for manual review)")
+
 if errors:
     sys.exit("\n".join("ERROR: " + e for e in errors))
 
