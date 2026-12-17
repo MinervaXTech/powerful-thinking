@@ -10,9 +10,19 @@ A free, open-source AI skill that applies first principles twice: to the problem
 ### For everyone
 
 **Claude** (claude.ai, desktop and mobile apps)
+
+**[→ Install Powerful Thinking from Claude's directory](https://claude.ai/customize/plugins/id/b34b6e34-f230-4604-9f13-8a17fb46b9c1%40anthropic-plugin-directory)**
+
+Open the link while signed in to Claude and click **Install**. That's it. It also works in Cowork and Claude Code.
+
+<details>
+<summary>Can't use the directory? Upload the file instead</summary>
+
 1. Download [**powerful-thinking.skill**](https://github.com/MinervaXTech/powerful-thinking/releases/latest/download/powerful-thinking.skill). Don't unzip it.
 2. In Claude, open **Settings**, find **Skills**, and upload the file.
 3. Make sure the skill is switched on.
+
+</details>
 
 **ChatGPT, Gemini, Grok, Poe or any other AI chat**
 1. Expand the box below and press the copy button in its top-right corner.
