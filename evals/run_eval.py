@@ -11,7 +11,7 @@ import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILL = ROOT / "skills" / "powerful-thinking" / "SKILL.md"
+SKILL = ROOT / "plugin" / "skills" / "powerful-thinking" / "SKILL.md"
 CASES = ROOT / "evals" / "cases.jsonl"
 OUT = ROOT / "evals" / "results.json"
 

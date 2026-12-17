@@ -1,8 +1,8 @@
 # Releasing
 
 1. Bump the version in all three places, which must match:
-   - `skills/powerful-thinking/SKILL.md` (`metadata.version`)
-   - `.claude-plugin/plugin.json` (`version`)
+   - `plugin/skills/powerful-thinking/SKILL.md` (`metadata.version`)
+   - `plugin/.claude-plugin/plugin.json` (`version`)
    - `.claude-plugin/marketplace.json` (`plugins[0].version`)
 2. Add an entry to `CHANGELOG.md`.
 3. Run `python scripts/check.py` locally.

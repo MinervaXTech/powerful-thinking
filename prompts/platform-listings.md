@@ -16,9 +16,9 @@ Truth first. Then power. Break any hard problem down to verified facts, rebuild 
 - Our team does 3 hours of meetings a week. Keep them?
 
 **Knowledge files** (upload these):
-- `skills/powerful-thinking/references/power-levers.md`
-- `skills/powerful-thinking/references/lenses.md`
-- `skills/powerful-thinking/references/examples.md`
+- `plugin/skills/powerful-thinking/references/power-levers.md`
+- `plugin/skills/powerful-thinking/references/lenses.md`
+- `plugin/skills/powerful-thinking/references/examples.md`
 
 **Capabilities:** Web Search on, so it can check facts tagged TO VERIFY. Image generation and code are optional.
 

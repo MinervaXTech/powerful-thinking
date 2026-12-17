@@ -6,7 +6,7 @@ import json, re, sys, zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-SKILL_DIR = ROOT / "skills" / "powerful-thinking"
+SKILL_DIR = ROOT / "plugin" / "skills" / "powerful-thinking"
 errors = []
 
 text = (SKILL_DIR / "SKILL.md").read_text(encoding="utf-8")
@@ -27,7 +27,7 @@ if not desc or len(desc) > 1024:
 if not version:
     errors.append("SKILL.md metadata.version missing")
 
-plugin = json.loads((ROOT / ".claude-plugin" / "plugin.json").read_text())
+plugin = json.loads((ROOT / "plugin" / ".claude-plugin" / "plugin.json").read_text())
 market = json.loads((ROOT / ".claude-plugin" / "marketplace.json").read_text())
 versions = {"SKILL.md": version, "plugin.json": plugin.get("version"),
             "marketplace.json": market["plugins"][0].get("version")}
@@ -42,6 +42,23 @@ if "--tag" in sys.argv:
 for ref in re.findall(r"references/[\w.-]+\.md", text):
     if not (SKILL_DIR / ref).exists():
         errors.append(f"SKILL.md links to missing file {ref}")
+
+prompt = (ROOT / "prompts" / "universal-system-prompt.md").read_text(encoding="utf-8")
+block = prompt.split("\n---\n")[1].strip()
+if f"```text\n{block}\n```" not in (ROOT / "README.md").read_text(encoding="utf-8"):
+    errors.append("README prompt block differs from prompts/universal-system-prompt.md; copy it over")
+
+for f in ROOT.rglob("*"):
+    if ".git" not in f.parts and "dist" not in f.parts and f.is_file() and f.stat().st_size > 256 * 1024:
+        errors.append(f"{f.relative_to(ROOT)} is over 256 KiB (the Claude directory holds it for manual review)")
+
+# The Claude directory only accepts these in plugins from unverified organizations.
+ALLOWED = {".md", ".json", ".txt", ".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}
+for f in (ROOT / "plugin").rglob("*"):
+    if f.is_file() and f.name != "LICENSE" and f.suffix.lower() not in ALLOWED:
+        errors.append(f"{f.relative_to(ROOT)}: only Markdown, JSON, text and images belong in plugin/")
+if (ROOT / "plugin" / "LICENSE").read_bytes() != (ROOT / "LICENSE").read_bytes():
+    errors.append("plugin/LICENSE differs from LICENSE; copy it over")
 
 if errors:
     sys.exit("\n".join("ERROR: " + e for e in errors))
