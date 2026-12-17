@@ -10,5 +10,5 @@ Thanks for helping. Most valuable first:
 ## Rules
 - Write in your own words. Don't paste copyrighted text. Link to sources instead.
 - Keep `SKILL.md` short. Detail goes in `references/`.
-- Run `python evals/run_eval.py --dry-run` before a PR that touches `evals/`.
+- Run `python scripts/check.py` before any PR, and `python evals/run_eval.py --dry-run` before a PR that touches `evals/`.
 - Never add guidance that tells the model to drop safety, legal or medical constraints.

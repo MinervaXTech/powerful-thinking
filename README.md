@@ -28,15 +28,25 @@ It's first principles applied twice: to the problem (what's true), then to power
 
 ## Get it
 
-| Where | How |
-|---|---|
-| **Claude** (app) | Download `powerful-thinking.skill` from [Releases](../../releases) and upload it in Claude's Skills settings |
-| **Claude Code** | Copy `skills/powerful-thinking/` to `~/.claude/skills/` |
-| **OpenAI Codex, Gemini CLI, Cursor, Copilot, VS Code…** | Copy `skills/powerful-thinking/` into that tool's skills folder (it follows the [Agent Skills](https://agentskills.io) standard) |
-| **Skills CLI** | `npx skills add patricklee90/powerful-thinking` |
-| **ChatGPT** | Use the **Powerful Thinking** Custom GPT: _[GPT Store link]_ |
-| **Gemini** | Use the **Powerful Thinking** Gem: _[share link]_ |
-| **Grok, Poe, any chat or API** | Paste [`prompts/universal-system-prompt.md`](prompts/universal-system-prompt.md) |
+**Claude app** (claude.ai, desktop, mobile)
+1. Download [**powerful-thinking.skill**](https://github.com/MinervaXTech/powerful-thinking/releases/latest/download/powerful-thinking.skill).
+2. In Claude's settings, open **Skills**, upload the file, and turn the skill on.
+
+**Claude Code** (gets updates through the plugin system)
+```
+/plugin marketplace add MinervaXTech/powerful-thinking
+/plugin install powerful-thinking@powerful-thinking
+```
+
+**Codex, Gemini CLI, Cursor, Copilot, VS Code and other agents**
+```bash
+npx skills add MinervaXTech/powerful-thinking
+```
+It follows the [Agent Skills](https://agentskills.io) standard, so you can also copy `skills/powerful-thinking/` into your tool's skills folder by hand.
+
+**ChatGPT, Gemini, Grok, Poe or any API:** open [`universal-system-prompt.md`](prompts/universal-system-prompt.md), copy the block between the lines, and paste it as custom instructions or a system prompt.
+
+**Check it works:** ask *"Powerful Thinking: should I quit my job to start a company?"* You should see STRIP, STRENGTHEN, PROVE and ACT sections, ending with a first move for today.
 
 ## Try it
 
@@ -55,7 +65,7 @@ pip install anthropic && export ANTHROPIC_API_KEY=...
 python evals/run_eval.py --model claude-sonnet-5-5
 ```
 
-The ship bar is ≥70% wins, with every must-item met on the trap cases. Latest results: _run it and add them here_.
+The ship bar is ≥70% wins, with every must-item met on the trap cases.
 
 ## Repo layout
 
@@ -69,7 +79,10 @@ skills/powerful-thinking/
 prompts/universal-system-prompt.md   for tools without skill support
 prompts/platform-listings.md         ChatGPT GPT and Gemini Gem setup
 evals/                        cases, rubric, A/B runner
+.claude-plugin/               Claude Code plugin and marketplace manifests
+scripts/check.py              validates the skill and builds the .skill package
 docs/ROADMAP.md               milestones and what's next
+docs/RELEASING.md             how to cut a release
 ```
 
 ## Credits

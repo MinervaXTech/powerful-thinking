@@ -37,4 +37,4 @@ Gemini → Gems → New Gem.
 # Elsewhere
 - **Claude / Claude Code / Codex / Gemini CLI / Cursor / Copilot:** the skill folder (Agent Skills standard).
 - **Grok, Poe, any API:** the universal prompt.
-- Use the same name, icon, tagline and sign-off everywhere, and point every listing back to `github.com/patricklee90/powerful-thinking`.
+- Use the same name, icon, tagline and sign-off everywhere, and point every listing back to `github.com/MinervaXTech/powerful-thinking`.
